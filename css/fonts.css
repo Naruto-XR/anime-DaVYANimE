@@ -1,0 +1,35 @@
+@font-face {
+    font-family: 'DroidKufi-Regular';
+	font-style: normal;
+	font-weight: 400;
+	src: url(../fonts/theme-fonts/DroidKufi/DroidKufi-Regular.eot);
+	src: url(../fonts/theme-fonts/DroidKufi/DroidKufi-Regular.eot?#iefix) format('embedded-opentype'),
+		url(../fonts/theme-fonts/DroidKufi/DroidKufi-Regular.woff2) format('x-woff2'),
+		url(../fonts/theme-fonts/DroidKufi/DroidKufi-Regular.woff) format('woff'),
+		url(../fonts/theme-fonts/DroidKufi/DroidKufi-Regular.ttf) format('truetype'),
+		url(../fonts/theme-fonts/DroidKufi/DroidKufi-Regular.svg) format('svg');
+}
+
+@font-face {
+	font-family: 'NeoSansArabic-Bold';
+    font-style: normal;
+	font-weight: bold;
+	src: url('../fonts/theme-fonts/NeoSansArabic/NeoSansArabic-Bold.eot');
+	src: url('../fonts/theme-fonts/NeoSansArabic/NeoSansArabic-Bold.eot?#iefix') format('embedded-opentype'),
+		url('../fonts/theme-fonts/NeoSansArabic/NeoSansArabic-Bold.woff2') format('woff2'),
+		url('../fonts/theme-fonts/NeoSansArabic/NeoSansArabic-Bold.woff') format('woff'),
+		url('../fonts/theme-fonts/NeoSansArabic/NeoSansArabic-Bold.ttf') format('truetype'),
+		url('../fonts/theme-fonts/NeoSansArabic/NeoSansArabic-Bold.svg#NeoSansArabic-Bold') format('svg');
+}
+
+@font-face {
+	font-family: 'NeoSansArabic';
+	font-weight: normal;
+	font-style: normal;
+	src: url('../fonts/theme-fonts/NeoSansArabic/NeoSansArabic.eot');
+	src: url('../fonts/theme-fonts/NeoSansArabic/NeoSansArabic.eot?#iefix') format('embedded-opentype'),
+		url('../fonts/theme-fonts/NeoSansArabic/NeoSansArabic.woff2') format('woff2'),
+		url('../fonts/theme-fonts/NeoSansArabic/NeoSansArabic.woff') format('woff'),
+		url('../fonts/theme-fonts/NeoSansArabic/NeoSansArabic.ttf') format('truetype'),
+		url('../fonts/theme-fonts/NeoSansArabic/NeoSansArabic.svg#NeoSansArabic') format('svg');
+}
