@@ -245,6 +245,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['toggle_maintenance'])
             <span class="responsive-text">تصدير البيانات</span>
           </a>
         </li>
+        <li class="flex-1 sm:flex-none">
+          <a class="inline-flex items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2 rounded-xl bg-card hover:bg-card/80 border border-white/10 responsive-gap mobile-text-sm sm:text-base focusable" href="sitemap.php" aria-current="false">
+            <i class="fa fa-sitemap responsive-icon"></i> 
+            <span class="responsive-text">Sitemap</span>
+          </a>
+        </li>
       </ul>
     </nav>
 

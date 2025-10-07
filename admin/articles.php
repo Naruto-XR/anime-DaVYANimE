@@ -78,6 +78,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     }
 }
 
+// حذف جميع المقالات
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'delete_all') {
+    try {
+        $pdo = getDBConnection();
+        $stmt = $pdo->prepare("DELETE FROM articles");
+        $ok = $stmt->execute();
+        $message = $ok ? ['type'=>'success','text'=>'تم حذف جميع المقالات بنجاح'] : ['type'=>'danger','text'=>'تعذر حذف جميع المقالات'];
+    } catch (Throwable $e) {
+        $message = ['type'=>'danger','text'=>'حدث خطأ أثناء حذف جميع المقالات'];
+    }
+}
+
 // تعديل مقال (نفس الحقول المبسطة)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'update') {
     $article_id = (int)($_POST['article_id'] ?? 0);
@@ -322,12 +334,24 @@ $articles = getAllArticles(50, 0);
           <i class="fa fa-external-link responsive-icon"></i> 
           <span class="responsive-text">عرض المدونة</span>
         </a>
+        <button type="button" 
+                class="inline-flex items-center gap-2 bg-red-500/20 text-red-300 border border-red-500/40 px-3 py-2 rounded-xl responsive-gap mobile-full sm:w-auto focusable" 
+                onclick="confirmDeleteAll()"
+                <?php echo count($articles) === 0 ? 'disabled' : ''; ?>>
+          <i class="fa fa-trash responsive-icon"></i> 
+          <span class="responsive-text">حذف جميع المقالات</span>
+        </button>
       </div>
     </div>
 
     <?php if ($message): ?>
     <div class="rounded-xl px-3 sm:px-4 py-2 sm:py-3 mb-4 responsive-text <?php echo $message['type']==='success'?'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30':($message['type']==='warning'?'bg-yellow-500/15 text-yellow-300 border border-yellow-500/30':'bg-red-500/15 text-red-300 border border-red-500/30'); ?>"><?php echo htmlspecialchars($message['text']); ?></div>
     <?php endif; ?>
+
+    <!-- نموذج حذف جميع المقالات (مخفي) -->
+    <form method="post" id="delete-all-form" style="display: none;">
+        <input type="hidden" name="action" value="delete_all" />
+    </form>
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4 lg:gap-6">
       <div class="bg-card rounded-2xl p-3 sm:p-4 shadow-xl card-hover border-contrast" id="article-form">
@@ -522,6 +546,15 @@ $articles = getAllArticles(50, 0);
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.1/dist/flowbite.min.js"></script>
   <script>
+    // دالة تأكيد حذف جميع المقالات
+    function confirmDeleteAll() {
+      if (confirm('هل أنت متأكد من حذف جميع المقالات؟\n\nهذا الإجراء لا يمكن التراجع عنه!')) {
+        if (confirm('تأكيد نهائي: سيتم حذف جميع المقالات نهائياً!\n\nاضغط OK للمتابعة أو Cancel للإلغاء.')) {
+          document.getElementById('delete-all-form').submit();
+        }
+      }
+    }
+
     function fillArticleForm(btn){
       try {
         var id = btn.getAttribute('data-edit-id') || '';

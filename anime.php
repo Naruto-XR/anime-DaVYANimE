@@ -45,7 +45,8 @@ require_once 'functions.php';
 	$animeYear = $animeData['year'] ?? 'غير متوفر';
 	
 	// إنشاء URL المطلق
-	$animeUrl = getAbsoluteUrl($_SERVER['REQUEST_URI']);
+	$cleanUri = cleanPath($_SERVER['REQUEST_URI']);
+	$animeUrl = getSiteUrl($cleanUri);
 	
 	// تنظيف النصوص للـ SEO
 	$cleanTitle = cleanSEOText($seoTitle);
@@ -56,7 +57,7 @@ require_once 'functions.php';
 	if ($animeType !== 'TV') {
 		$seoKeywords .= ', ' . $animeType;
 	}
-	if ($animeYear !== 'غير متوفر') {
+	if (is_int($animeYear) && $animeYear > 1900) {
 		$seoKeywords .= ', انمي ' . $animeYear;
 	}
 	?>
@@ -72,7 +73,7 @@ require_once 'functions.php';
 	<meta property="og:url" content="<?php echo htmlspecialchars($animeUrl); ?>">
 	<meta property="og:title" content="<?php echo htmlspecialchars($cleanTitle); ?>">
 	<meta property="og:description" content="<?php echo htmlspecialchars($cleanDescription); ?>">
-	<meta property="og:image" content="<?php echo htmlspecialchars(getAbsoluteUrl($animeImage)); ?>">
+	<meta property="og:image" content="<?php echo htmlspecialchars(getSiteUrl($animeImage)); ?>">
 	<meta property="og:site_name" content="DaVYANimE - انمي ديفي">
 	<meta property="og:locale" content="ar_AR">
 	<?php if ($animeType): ?>
@@ -87,31 +88,36 @@ require_once 'functions.php';
 	<meta property="twitter:url" content="<?php echo htmlspecialchars($animeUrl); ?>">
 	<meta property="twitter:title" content="<?php echo htmlspecialchars($cleanTitle); ?>">
 	<meta property="twitter:description" content="<?php echo htmlspecialchars($cleanDescription); ?>">
-	<meta property="twitter:image" content="<?php echo htmlspecialchars(getAbsoluteUrl($animeImage)); ?>">
+	<meta property="twitter:image" content="<?php echo htmlspecialchars(getSiteUrl($animeImage)); ?>">
 	
 	<!-- Additional SEO -->
 	<link rel="canonical" href="<?php echo htmlspecialchars($animeUrl); ?>">
 	
 	<!-- JSON-LD Structured Data -->
-	<script type="application/ld+json">
-	{
-		"@context": "https://schema.org",
-		"@type": "TVSeries",
-		"name": "<?php echo htmlspecialchars($cleanTitle); ?>",
-		"description": "<?php echo htmlspecialchars($cleanDescription); ?>",
-		"image": "<?php echo htmlspecialchars(getAbsoluteUrl($animeImage)); ?>",
-		"url": "<?php echo htmlspecialchars($animeUrl); ?>",
-		"genre": "<?php echo htmlspecialchars($animeType); ?>",
-		"numberOfEpisodes": <?php echo $animeEpisodes; ?>,
-		"datePublished": "<?php echo $animeYear; ?>",
-		"inLanguage": "ar",
-		"provider": {
-			"@type": "Organization",
-			"name": "DaVYANimE",
-			"url": "<?php echo getAbsoluteUrl(); ?>"
+	<?php
+		$structured = [
+			'@context' => 'https://schema.org',
+			'@type' => 'TVSeries',
+			'name' => $cleanTitle,
+			'description' => $cleanDescription,
+			'image' => getSiteUrl($animeImage),
+			'url' => $animeUrl,
+			'genre' => $animeType,
+			'inLanguage' => 'ar',
+			'provider' => [
+				'@type' => 'Organization',
+				'name' => 'DaVYANimE',
+				'url' => getSiteUrl()
+			]
+		];
+		if (is_int($animeEpisodes) && $animeEpisodes > 0) {
+			$structured['numberOfEpisodes'] = $animeEpisodes;
 		}
-	}
-	</script>
+		if (is_int($animeYear) && $animeYear > 1900) {
+			$structured['datePublished'] = (string)$animeYear;
+		}
+	?>
+	<script type="application/ld+json"><?php echo json_encode($structured, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
 	
 	<link rel="icon" type="image/png" href="Favicon.png">
 	<link rel="stylesheet" href="css/bootstrap.min.css">
@@ -265,5 +271,6 @@ require_once 'functions.php';
 	<script src="assets/js/all_images.js"></script>
 	<script src="assets/js/anime-image-loader.js"></script>
 	<script src="assets/js/anime-page.js"></script>
+	<script>(function(s){s.dataset.zone='9717298',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 </body>
 </html>

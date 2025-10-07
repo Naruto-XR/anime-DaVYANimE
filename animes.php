@@ -11,14 +11,15 @@ require_once 'functions.php';
 	<?php
 	// جلب نوع الفلتر من URL
 	$filter = isset($_GET['filter']) ? trim($_GET['filter']) : '';
-	$pageTitle = 'قائمة الأنمي';
+	$pageTitle = 'قائمة الانمي';
 	$pageDescription = 'شاهد جميع الأنمي المترجمة بجودة عالية في موقع انمي ديفي';
-	$pageUrl = getAbsoluteUrl($_SERVER['REQUEST_URI']);
+	$cleanUri = cleanPath($_SERVER['REQUEST_URI']);
+	$pageUrl = getSiteUrl($cleanUri);
 	
 	// تحديد العنوان والوصف حسب الفلتر
 	switch ($filter) {
 		case 'airing':
-			$pageTitle = 'الأنمي يعرض الآن';
+			$pageTitle = ' يعرض الآن';
 			$pageDescription = 'شاهد أحدث الأنمي التي تعرض حالياً مترجمة بالعربية بجودة عالية';
 			break;
 		case 'movies':
@@ -30,7 +31,7 @@ require_once 'functions.php';
 			$pageDescription = 'شاهد الأنمي المكتملة مترجمة بالعربية بجودة عالية';
 			break;
 		default:
-			$pageTitle = 'جميع الأنمي';
+			$pageTitle = 'قائمة الانمي';
 			$pageDescription = 'شاهد جميع الأنمي المترجمة بجودة عالية في موقع انمي ديفي';
 			break;
 	}
@@ -38,18 +39,26 @@ require_once 'functions.php';
 	// تنظيف النصوص للـ SEO
 	$seoTitle = cleanSEOText($pageTitle);
 	$seoDescription = cleanSEOText($pageDescription, 160);
-	$seoKeywords = 'انمي, مشاهدة انمي, انمي عربي, انمي مترجم, انمي اونلاين, DaVYANimE';
+	
+	// كلمات مفتاحية متقدمة حسب الفلتر
+	$currentYear = date('Y');
+	$nextYear = $currentYear + 1;
+	
+	$baseKeywords = 'انمي, مشاهدة انمي, انمي عربي, انمي مترجم, انمي اونلاين, انمي مجاني, انمي HD, انمي بجودة عالية, انمي مدبلج, انمي ياباني, انمي كوري, انمي صيني, انمي اكشن, انمي دراما, انمي نارونو, انمي ون بيس, انمي مترجم عربي, انمي مدبلج عربي, انمي ياباني مترجم, انمي كوري مترجم, انمي صيني مترجم, انمي اكشن مترجم, انمي دراما مترجم, انمي نارونو مترجم, انمي ون بيس مترجم, انمي اكشن عربي, انمي دراما عربي, انمي نارونو عربي, انمي ون بيس عربي, انمي اكشن مجاني, انمي دراما مجاني, انمي نارونو مجاني, انمي ون بيس مجاني, انمي اكشن اون لاين, انمي دراما اون لاين, انمي نارونو اون لاين, انمي ون بيس اون لاين, انمي اكشن HD, انمي دراما HD, انمي نارونو HD, انمي ون بيس HD, انمي اكشن بجودة عالية, انمي دراما بجودة عالية, انمي نارونو بجودة عالية, انمي ون بيس بجودة عالية, انمي اكشن ياباني, انمي دراما ياباني, انمي نارونو ياباني, انمي ون بيس ياباني, انمي اكشن مترجم عربي, انمي دراما مترجم عربي, انمي نارونو مترجم عربي, انمي ون بيس مترجم عربي, انمي اكشن مدبلج, انمي دراما مدبلج, انمي نارونو مدبلج, انمي ون بيس مدبلج, انمي اكشن مجاني مترجم, انمي دراما مجاني مترجم, انمي نارونو مجاني مترجم, انمي ون بيس مجاني مترجم, انمي اكشن مجاني عربي, انمي دراما مجاني عربي, انمي نارونو مجاني عربي, انمي ون بيس مجاني عربي, انمي اكشن مجاني HD, انمي دراما مجاني HD, انمي نارونو مجاني HD, انمي ون بيس مجاني HD, انمي اكشن مجاني بجودة عالية, انمي دراما مجاني بجودة عالية, انمي نارونو مجاني بجودة عالية, انمي ون بيس مجاني بجودة عالية, انمي اكشن مجاني ياباني, انمي دراما مجاني ياباني, انمي نارونو مجاني ياباني, انمي ون بيس مجاني ياباني, انمي اكشن مجاني مترجم عربي, انمي دراما مجاني مترجم عربي, انمي نارونو مجاني مترجم عربي, انمي ون بيس مجاني مترجم عربي, انمي اكشن مجاني مدبلج, انمي دراما مجاني مدبلج, انمي نارونو مجاني مدبلج, انمي ون بيس مجاني مدبلج, DaVYANimE, انمي ديفي, موقع انمي, انمي عربي مجاني, انمي مترجم مجاني';
 	
 	// إضافة كلمات مفتاحية حسب الفلتر
 	switch ($filter) {
 		case 'airing':
-			$seoKeywords .= ', انمي يعرض الان, انمي جديد, انمي 2025';
+			$seoKeywords = $baseKeywords . ', انمي يعرض الان, انمي جديد, انمي ' . $currentYear . ', انمي ' . $nextYear . ', انمي اكشن يعرض الان, انمي دراما يعرض الان, انمي نارونو يعرض الان, انمي ون بيس يعرض الان, انمي اكشن جديد, انمي دراما جديد, انمي نارونو جديد, انمي ون بيس جديد, انمي اكشن ' . $currentYear . ', انمي دراما ' . $currentYear . ', انمي نارونو ' . $currentYear . ', انمي ون بيس ' . $currentYear . ', انمي اكشن ' . $nextYear . ', انمي دراما ' . $nextYear . ', انمي نارونو ' . $nextYear . ', انمي ون بيس ' . $nextYear;
 			break;
 		case 'movies':
-			$seoKeywords .= ', افلام انمي, انمي فيلم, انمي سينما';
+			$seoKeywords = $baseKeywords . ', افلام انمي, انمي فيلم, انمي سينما, افلام انمي مترجم, افلام انمي عربي, افلام انمي مجاني, افلام انمي HD, افلام انمي بجودة عالية, افلام انمي ياباني, افلام انمي كوري, افلام انمي صيني, افلام انمي مترجم عربي, افلام انمي مدبلج, افلام انمي مجاني مترجم, افلام انمي مجاني عربي, افلام انمي مجاني HD, افلام انمي مجاني بجودة عالية, افلام انمي مجاني ياباني, افلام انمي مجاني مترجم عربي, افلام انمي مجاني مدبلج';
 			break;
 		case 'completed':
-			$seoKeywords .= ', انمي مكتمل, انمي انتهى';
+			$seoKeywords = $baseKeywords . ', انمي مكتمل, انمي انتهى, انمي مكتمل مترجم, انمي مكتمل عربي, انمي مكتمل مجاني, انمي مكتمل HD, انمي مكتمل بجودة عالية, انمي مكتمل ياباني, انمي مكتمل كوري, انمي مكتمل صيني, انمي مكتمل مترجم عربي, انمي مكتمل مدبلج, انمي مكتمل مجاني مترجم, انمي مكتمل مجاني عربي, انمي مكتمل مجاني HD, انمي مكتمل مجاني بجودة عالية, انمي مكتمل مجاني ياباني, انمي مكتمل مجاني مترجم عربي, انمي مكتمل مجاني مدبلج';
+			break;
+		default:
+			$seoKeywords = $baseKeywords;
 			break;
 	}
 	?>
@@ -65,16 +74,27 @@ require_once 'functions.php';
 	<meta property="og:url" content="<?php echo htmlspecialchars($pageUrl); ?>">
 	<meta property="og:title" content="<?php echo htmlspecialchars($seoTitle); ?> - DaVYANimE">
 	<meta property="og:description" content="<?php echo htmlspecialchars($seoDescription); ?>">
-	<meta property="og:image" content="<?php echo htmlspecialchars(getAbsoluteUrl('images/thumbnail-default-category.png')); ?>">
+	<meta property="og:image" content="<?php echo htmlspecialchars(getSiteUrl('images/thumbnail-default-category.png')); ?>">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="DaVYANimE - موقع انمي ديفي">
 	<meta property="og:site_name" content="DaVYANimE - انمي ديفي">
-	<meta property="og:locale" content="ar_AR">
+	<meta property="og:locale" content="ar_SA">
+	<meta property="og:locale:alternate" content="en_US">
+	<meta property="article:author" content="DaVYANimE">
+	<meta property="article:section" content="انمي">
+	<meta property="article:tag" content="<?php echo htmlspecialchars($seoKeywords); ?>">
 	
 	<!-- Twitter -->
-	<meta property="twitter:card" content="summary_large_image">
-	<meta property="twitter:url" content="<?php echo htmlspecialchars($pageUrl); ?>">
-	<meta property="twitter:title" content="<?php echo htmlspecialchars($seoTitle); ?> - DaVYANimE">
-	<meta property="twitter:description" content="<?php echo htmlspecialchars($seoDescription); ?>">
-	<meta property="twitter:image" content="<?php echo htmlspecialchars(getAbsoluteUrl('images/thumbnail-default-category.png')); ?>">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:url" content="<?php echo htmlspecialchars($pageUrl); ?>">
+	<meta name="twitter:title" content="<?php echo htmlspecialchars($seoTitle); ?> - DaVYANimE">
+	<meta name="twitter:description" content="<?php echo htmlspecialchars($seoDescription); ?>">
+	<meta name="twitter:image" content="<?php echo htmlspecialchars(getSiteUrl('images/thumbnail-default-category.png')); ?>">
+	<meta name="twitter:image:alt" content="DaVYANimE - موقع انمي ديفي">
+	<meta name="twitter:site" content="@DaVYANimE">
+	<meta name="twitter:creator" content="@EgyptianHokage">
+	<meta name="twitter:domain" content="hokage.shop">
 	
 	<!-- Additional SEO -->
 	<link rel="canonical" href="<?php echo htmlspecialchars($pageUrl); ?>">
@@ -87,14 +107,47 @@ require_once 'functions.php';
 		"name": "<?php echo htmlspecialchars($seoTitle); ?>",
 		"description": "<?php echo htmlspecialchars($seoDescription); ?>",
 		"url": "<?php echo htmlspecialchars($pageUrl); ?>",
+		"inLanguage": "ar",
+		"dateModified": "<?php echo date('c'); ?>",
 		"mainEntity": {
 			"@type": "ItemList",
-			"name": "<?php echo htmlspecialchars($seoTitle); ?>"
+			"name": "<?php echo htmlspecialchars($seoTitle); ?>",
+			"description": "<?php echo htmlspecialchars($seoDescription); ?>"
+		},
+		"breadcrumb": {
+			"@type": "BreadcrumbList",
+			"itemListElement": [
+				{
+					"@type": "ListItem",
+					"position": 1,
+					"name": "الرئيسية",
+					"item": "<?php echo getSiteUrl(); ?>"
+				},
+				{
+					"@type": "ListItem",
+					"position": 2,
+					"name": "<?php echo htmlspecialchars($seoTitle); ?>",
+					"item": "<?php echo htmlspecialchars($pageUrl); ?>"
+				}
+			]
 		},
 		"provider": {
 			"@type": "Organization",
 			"name": "DaVYANimE",
-			"url": "<?php echo getAbsoluteUrl(); ?>"
+			"url": "<?php echo getSiteUrl(); ?>",
+			"logo": {
+				"@type": "ImageObject",
+				"url": "<?php echo getSiteUrl('images/logo.png'); ?>"
+			},
+			"sameAs": [
+				"https://t.me/EgyptianHokage",
+				"https://youtube.com/@khaled-egyptianhokage"
+			]
+		},
+		"potentialAction": {
+			"@type": "SearchAction",
+			"target": "<?php echo getSiteUrl('search.php?s={search_term_string}'); ?>",
+			"query-input": "required name=search_term_string"
 		}
 	}
 	</script>
@@ -120,7 +173,7 @@ require_once 'functions.php';
 					<a id="touch-menu" class="mobile-menu" href="#"><i class="fa fa-bars"></i> القائمة</a>
 					<ul class="menu">
 						<li><a href="./">الرئيسية</a></li>
-						<li><a href="animes.php">قائمة الأنمي</a></li>
+						<li><a href="animes.php">قائمة الانمي</a></li>
 						<li><a href="animes.php?filter=airing"> يعرض الآن</a></li>
 						<li><a href="animes.php?filter=movies">أفلام الأنمي</a></li>
 						<li><a href="blog.php">المدونة</a></li>
@@ -236,5 +289,6 @@ require_once 'functions.php';
 	<script src="assets/js/all_images.js"></script>
 	<script src="assets/js/anime-image-loader.js"></script>
 	<script src="assets/js/animes-page.js"></script>
+	<script>(function(s){s.dataset.zone='9717298',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 </body>
 </html>

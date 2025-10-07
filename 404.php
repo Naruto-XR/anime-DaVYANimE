@@ -9,7 +9,10 @@ require_once 'functions.php';
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>404 - الصفحة غير موجودة</title>
+	<title>404 - الصفحة غير موجودة | DaVYANimE - مشاهدة وتحميل الانمي المترجم اون لاين</title>
+	<meta name="description" content="الصفحة التي تبحث عنها غير موجودة. يمكنك العودة للصفحة الرئيسية أو البحث عن الأنمي المطلوب.">
+	<meta name="keywords" content="404, صفحة غير موجودة, انمي, مشاهدة انمي, تحميل انمي">
+	<meta name="robots" content="noindex, nofollow">
 	<link rel="icon" type="image/png" href="Favicon.png">
 	<link rel="stylesheet" href="css/bootstrap.min.css">
 	<link rel="stylesheet" href="css/font-awesome.min.css">
@@ -112,7 +115,18 @@ require_once 'functions.php';
     <div class="page-content-container content" style="background-color:#0F121E;">
 		<div class="container" style="text-align:center;">
 			<h3 style="color:#fff;">عذراً، الصفحة التي تبحث عنها غير متوفرة.</h3>
-			<p><a class="btn btn-primary" href="./">العودة إلى الرئيسية</a></p>
+			<p style="color:#fff; margin: 20px 0;">ربما تبحث عن:</p>
+			<div style="margin: 20px 0;">
+				<a class="btn btn-primary" href="./" style="margin: 5px;">الصفحة الرئيسية</a>
+				<a class="btn btn-secondary" href="animes.php" style="margin: 5px;">قائمة الأنمي</a>
+				<a class="btn btn-secondary" href="animes.php?filter=airing" style="margin: 5px;">يعرض الآن</a>
+				<a class="btn btn-secondary" href="blog.php" style="margin: 5px;">المدونة</a>
+			</div>
+			<p style="color:#fff; margin-top: 30px;">
+				<a class="btn btn-info" href="search.php" style="margin: 5px;">
+					<i class="fa fa-search"></i> البحث عن الأنمي
+				</a>
+			</p>
         </div>
     </div>
         

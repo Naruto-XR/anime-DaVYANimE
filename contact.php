@@ -8,7 +8,56 @@ require_once 'functions.php';
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>اتصل بنا - انمي ديفي</title>
+	<title>اتصل بنا - انمي ديفي | DaVYANimE</title>
+	<meta name="description" content="اتصل بنا في موقع انمي ديفي - تواصل معنا لأي استفسار أو اقتراح حول الأنمي المترجمة. نحن هنا لخدمتك في جميع الأوقات.">
+	<meta name="keywords" content="اتصل بنا, تواصل, انمي ديفي, استفسار, اقتراح, دعم فني, خدمة العملاء, انمي مترجم, انمي عربي, انمي جديد, انمي 2024, انمي 2025, انمي مجاني, انمي HD, انمي بجودة عالية, انمي مدبلج, انمي ياباني, انمي كوري, انمي صيني, انمي تايلندي, انمي هندي, انمي امريكي, انمي اوروبي, انمي عالمي, انمي اسيوي">
+	<meta name="author" content="DaVYANimE">
+	<meta name="robots" content="index, follow">
+	<meta name="googlebot" content="index, follow">
+	<link rel="canonical" href="https://hokage.shop/contact.php">
+	
+	<!-- Open Graph Meta Tags -->
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://hokage.shop/contact.php">
+	<meta property="og:title" content="اتصل بنا - انمي ديفي | DaVYANimE">
+	<meta property="og:description" content="اتصل بنا في موقع انمي ديفي - تواصل معنا لأي استفسار أو اقتراح حول الأنمي المترجمة. نحن هنا لخدمتك في جميع الأوقات.">
+	<meta property="og:image" content="https://hokage.shop/images/logo.png">
+	<meta property="og:site_name" content="DaVYANimE">
+	<meta property="og:locale" content="ar_SA">
+	
+	<!-- Twitter Card Meta Tags -->
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:url" content="https://hokage.shop/contact.php">
+	<meta name="twitter:title" content="اتصل بنا - انمي ديفي | DaVYANimE">
+	<meta name="twitter:description" content="اتصل بنا في موقع انمي ديفي - تواصل معنا لأي استفسار أو اقتراح حول الأنمي المترجمة. نحن هنا لخدمتك في جميع الأوقات.">
+	<meta name="twitter:image" content="https://hokage.shop/images/logo.png">
+	
+	<!-- JSON-LD Structured Data -->
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "ContactPage",
+		"name": "اتصل بنا - انمي ديفي",
+		"url": "https://hokage.shop/contact.php",
+		"description": "اتصل بنا في موقع انمي ديفي - تواصل معنا لأي استفسار أو اقتراح حول الأنمي المترجمة",
+		"inLanguage": "ar",
+		"mainEntity": {
+			"@type": "Organization",
+			"name": "DaVYANimE",
+			"url": "https://hokage.shop/",
+			"logo": {
+				"@type": "ImageObject",
+				"url": "https://hokage.shop/images/logo.png"
+			},
+			"contactPoint": {
+				"@type": "ContactPoint",
+				"contactType": "customer service",
+				"availableLanguage": "Arabic"
+			}
+		}
+	}
+	</script>
+	
 	<link rel="icon" type="image/png" href="Favicon.png">
 	<link rel="stylesheet" href="css/bootstrap.min.css">
 	<link rel="stylesheet" href="css/font-awesome.min.css">
@@ -109,6 +158,39 @@ require_once 'functions.php';
 				padding: 12px 30px;
 				font-size: 16px;
 				width: 100%;
+			}
+			
+			/* إخفاء اللوجو الأصلي على الهواتف */
+			.col-md-3 .logo {
+				display: none;
+			}
+			
+			/* إظهار اللوجو في منتصف القائمة */
+			.col-md-6 {
+				position: relative;
+			}
+			
+			.col-md-6::before {
+				content: url('images/logo.png');
+				display: block;
+				text-align: center;
+				margin-bottom: 15px;
+				max-height: 50px;
+			}
+		}
+		
+		/* للتابلت */
+		@media (min-width: 768px) and (max-width: 991px) {
+			.col-md-3 .logo {
+				display: none;
+			}
+			
+			.col-md-6::before {
+				content: url('images/logo.png');
+				display: block;
+				text-align: center;
+				margin-bottom: 15px;
+				max-height: 60px;
 			}
 		}
 		

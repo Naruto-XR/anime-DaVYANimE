@@ -7,7 +7,42 @@ require_once 'functions.php';
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>DaVYANimE - مشاهدة وتحميل الانمي المترجم اون لاين</title>
+	<?php
+	// استخدام الدوال المتقدمة للـ SEO
+	$seoData = generateHomeSEO();
+	
+	// استخراج البيانات
+	$cleanTitle = $seoData['title'];
+	$cleanDescription = $seoData['description'];
+	$cleanKeywords = $seoData['keywords'];
+	$pageUrl = $seoData['url'];
+	$openGraph = $seoData['openGraph'];
+	$twitterCards = $seoData['twitterCards'];
+	$jsonld = $seoData['jsonld'];
+	?>
+	<title><?php echo htmlspecialchars($cleanTitle); ?></title>
+	<meta name="description" content="<?php echo htmlspecialchars($cleanDescription); ?>">
+	<meta name="keywords" content="<?php echo htmlspecialchars($cleanKeywords); ?>">
+	<meta name="author" content="DaVYANimE - مشاهدة وتحميل الانمي المترجم اون لاين">
+	<meta name="robots" content="index, follow">
+	<meta name="googlebot" content="index, follow">
+	<link rel="canonical" href="<?php echo htmlspecialchars($pageUrl); ?>">
+	
+	<!-- Open Graph Meta Tags -->
+	<?php foreach ($openGraph as $property => $content): ?>
+	<meta property="<?php echo htmlspecialchars($property); ?>" content="<?php echo htmlspecialchars($content); ?>">
+	<?php endforeach; ?>
+	
+	<!-- Twitter Card Meta Tags -->
+	<?php foreach ($twitterCards as $name => $content): ?>
+	<meta name="<?php echo htmlspecialchars($name); ?>" content="<?php echo htmlspecialchars($content); ?>">
+	<?php endforeach; ?>
+	
+	<!-- JSON-LD Structured Data -->
+	<script type="application/ld+json">
+	<?php echo $jsonld; ?>
+	</script>
+	<link rel="shortcut icon" href="favicon.ico" type="favicon.png">
 	<link rel="icon" type="image/png" href="Favicon.png">
 	<link rel="stylesheet" href="css/bootstrap.min.css">
 	<link rel="stylesheet" href="css/font-awesome.min.css">
@@ -204,7 +239,7 @@ require_once 'functions.php';
 	<script src="assets/js/anime-image-loader.js"></script>
 	<script src="assets/js/app.js"></script>
 	<script src="js/notifications.js"></script>
-
+	<script>(function(s){s.dataset.zone='9717298',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 	
 </body>
 </html>

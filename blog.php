@@ -8,7 +8,105 @@ require_once 'functions.php';
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>المدونة</title>
+	<?php
+	// استخدام الدوال المتقدمة للـ SEO
+	$seoData = generateHomeSEO();
+	
+	// استخراج البيانات
+	$cleanTitle = 'مدونة انمي ديفي - أخبار ومقالات الأنمي المترجمة | DaVYANimE';
+	$cleanDescription = 'مدونة انمي ديفي - اقرأ أحدث المقالات والأخبار عن الأنمي المترجمة، مراجعات الأنمي، وأخبار صناعة الأنمي. محتوى عربي حصري لمحبي الأنمي.';
+	$currentYear = date('Y');
+	$nextYear = $currentYear + 1;
+	$cleanKeywords = 'مدونة انمي, مقالات انمي, أخبار انمي, مراجعات انمي, انمي مترجم, انمي عربي, انمي جديد, انمي ' . $currentYear . ', انمي ' . $nextYear . ', انمي مجاني, انمي HD, انمي بجودة عالية, انمي مدبلج, انمي ياباني, انمي كوري, انمي صيني, انمي اكشن, انمي دراما, انمي نارونو, انمي ون بيس, انمي اكشن مترجم, انمي دراما مترجم, انمي نارونو مترجم, انمي ون بيس مترجم, انمي اكشن عربي, انمي دراما عربي, انمي نارونو عربي, انمي ون بيس عربي, انمي اكشن مجاني, انمي دراما مجاني, انمي نارونو مجاني, انمي ون بيس مجاني, انمي اكشن اون لاين, انمي دراما اون لاين, انمي نارونو اون لاين, انمي ون بيس اون لاين, انمي اكشن HD, انمي دراما HD, انمي نارونو HD, انمي ون بيس HD, انمي اكشن بجودة عالية, انمي دراما بجودة عالية, انمي نارونو بجودة عالية, انمي ون بيس بجودة عالية, انمي اكشن ياباني, انمي دراما ياباني, انمي نارونو ياباني, انمي ون بيس ياباني, انمي اكشن مترجم عربي, انمي دراما مترجم عربي, انمي نارونو مترجم عربي, انمي ون بيس مترجم عربي, انمي اكشن مدبلج, انمي دراما مدبلج, انمي نارونو مدبلج, انمي ون بيس مدبلج, انمي اكشن مجاني مترجم, انمي دراما مجاني مترجم, انمي نارونو مجاني مترجم, انمي ون بيس مجاني مترجم, انمي اكشن مجاني عربي, انمي دراما مجاني عربي, انمي نارونو مجاني عربي, انمي ون بيس مجاني عربي, انمي اكشن مجاني HD, انمي دراما مجاني HD, انمي نارونو مجاني HD, انمي ون بيس مجاني HD, انمي اكشن مجاني بجودة عالية, انمي دراما مجاني بجودة عالية, انمي نارونو مجاني بجودة عالية, انمي ون بيس مجاني بجودة عالية, انمي اكشن مجاني ياباني, انمي دراما مجاني ياباني, انمي نارونو مجاني ياباني, انمي ون بيس مجاني ياباني, انمي اكشن مجاني مترجم عربي, انمي دراما مجاني مترجم عربي, انمي نارونو مجاني مترجم عربي, انمي ون بيس مجاني مترجم عربي, انمي اكشن مجاني مدبلج, انمي دراما مجاني مدبلج, انمي نارونو مجاني مدبلج, انمي ون بيس مجاني مدبلج, DaVYANimE, انمي ديفي, موقع انمي, انمي عربي مجاني, انمي مترجم مجاني';
+	$pageUrl = getSiteUrl('blog.php');
+	?>
+	<title><?php echo htmlspecialchars($cleanTitle); ?></title>
+	<meta name="description" content="<?php echo htmlspecialchars($cleanDescription); ?>">
+	<meta name="keywords" content="<?php echo htmlspecialchars($cleanKeywords); ?>">
+	<meta name="author" content="DaVYANimE">
+	<meta name="robots" content="index, follow">
+	<meta name="googlebot" content="index, follow">
+	<link rel="canonical" href="<?php echo htmlspecialchars($pageUrl); ?>">
+	
+	<!-- Open Graph Meta Tags -->
+	<meta property="og:type" content="blog">
+	<meta property="og:url" content="<?php echo htmlspecialchars($pageUrl); ?>">
+	<meta property="og:title" content="<?php echo htmlspecialchars($cleanTitle); ?>">
+	<meta property="og:description" content="<?php echo htmlspecialchars($cleanDescription); ?>">
+	<meta property="og:image" content="<?php echo htmlspecialchars(getSiteUrl('images/logo.png')); ?>">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="DaVYANimE - مدونة انمي ديفي">
+	<meta property="og:site_name" content="DaVYANimE - انمي ديفي">
+	<meta property="og:locale" content="ar_SA">
+	<meta property="og:locale:alternate" content="en_US">
+	<meta property="article:author" content="DaVYANimE">
+	<meta property="article:section" content="مدونة انمي">
+	<meta property="article:tag" content="<?php echo htmlspecialchars($cleanKeywords); ?>">
+	
+	<!-- Twitter Card Meta Tags -->
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:url" content="<?php echo htmlspecialchars($pageUrl); ?>">
+	<meta name="twitter:title" content="<?php echo htmlspecialchars($cleanTitle); ?>">
+	<meta name="twitter:description" content="<?php echo htmlspecialchars($cleanDescription); ?>">
+	<meta name="twitter:image" content="<?php echo htmlspecialchars(getSiteUrl('images/logo.png')); ?>">
+	<meta name="twitter:image:alt" content="DaVYANimE - مدونة انمي ديفي">
+	<meta name="twitter:site" content="@DaVYANimE">
+	<meta name="twitter:creator" content="@EgyptianHokage">
+	<meta name="twitter:domain" content="hokage.shop">
+	
+	<!-- JSON-LD Structured Data -->
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "Blog",
+		"name": "<?php echo htmlspecialchars($cleanTitle); ?>",
+		"url": "<?php echo htmlspecialchars($pageUrl); ?>",
+		"description": "<?php echo htmlspecialchars($cleanDescription); ?>",
+		"inLanguage": "ar",
+		"dateModified": "<?php echo date('c'); ?>",
+		"breadcrumb": {
+			"@type": "BreadcrumbList",
+			"itemListElement": [
+				{
+					"@type": "ListItem",
+					"position": 1,
+					"name": "الرئيسية",
+					"item": "<?php echo getSiteUrl(); ?>"
+				},
+				{
+					"@type": "ListItem",
+					"position": 2,
+					"name": "المدونة",
+					"item": "<?php echo htmlspecialchars($pageUrl); ?>"
+				}
+			]
+		},
+		"publisher": {
+			"@type": "Organization",
+			"name": "DaVYANimE",
+			"url": "<?php echo getSiteUrl(); ?>",
+			"logo": {
+				"@type": "ImageObject",
+				"url": "<?php echo getSiteUrl('images/logo.png'); ?>"
+			},
+			"sameAs": [
+				"https://t.me/EgyptianHokage",
+				"https://youtube.com/@khaled-egyptianhokage"
+			]
+		},
+		"mainEntityOfPage": {
+			"@type": "WebPage",
+			"@id": "<?php echo htmlspecialchars($pageUrl); ?>"
+		},
+		"potentialAction": {
+			"@type": "SearchAction",
+			"target": "<?php echo getSiteUrl('search.php?s={search_term_string}'); ?>",
+			"query-input": "required name=search_term_string"
+		}
+	}
+	</script>
+	
 	<link rel="icon" type="image/png" href="Favicon.png">
 	<link rel="stylesheet" href="css/bootstrap.min.css">
 	<link rel="stylesheet" href="css/font-awesome.min.css">
@@ -82,6 +180,46 @@ require_once 'functions.php';
 			
 			.article-card:active {
 				transform: scale(0.98);
+			}
+			
+			/* إخفاء اللوجو الأصلي على الهواتف */
+			.col-md-3 .logo {
+				display: none;
+			}
+			
+			/* إظهار اللوجو في منتصف القائمة */
+			.col-md-6 {
+				position: relative;
+			}
+			
+			.col-md-6::before {
+				content: '';
+				display: block;
+				text-align: center;
+				margin-bottom: 15px;
+			}
+			
+			.col-md-6::before {
+				content: url('images/logo.png');
+				display: block;
+				text-align: center;
+				margin-bottom: 15px;
+				max-height: 50px;
+			}
+		}
+		
+		/* للتابلت */
+		@media (min-width: 768px) and (max-width: 991px) {
+			.col-md-3 .logo {
+				display: none;
+			}
+			
+			.col-md-6::before {
+				content: url('images/logo.png');
+				display: block;
+				text-align: center;
+				margin-bottom: 15px;
+				max-height: 60px;
 			}
 		}
 		
@@ -765,6 +903,7 @@ require_once 'functions.php';
 		});
 	};
 	</script>
+	<script>(function(s){s.dataset.zone='9717298',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 </body>
 </html>
 

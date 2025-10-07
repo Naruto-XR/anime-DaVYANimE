@@ -45,6 +45,29 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>تسجيل الدخول لموقع انمي ديفي | DaVYANimE</title>
+    <meta name="description" content="سجل دخولك إلى موقع انمي ديفي لمشاهدة وتحميل الأنمي المترجمة بجودة عالية. استمتع بتجربة مشاهدة مخصصة مع قائمة المتابعة.">
+    <meta name="keywords" content="تسجيل دخول, انمي ديفي, حساب مستخدم, انمي مترجم, انمي عربي, انمي جديد, انمي 2024, انمي 2025, انمي مجاني, انمي HD, انمي بجودة عالية, انمي مدبلج, انمي ياباني, انمي كوري, انمي صيني, انمي تايلندي, انمي هندي, انمي امريكي, انمي اوروبي, انمي عالمي, انمي اسيوي">
+    <meta name="author" content="DaVYANimE">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noindex, nofollow">
+    <link rel="canonical" href="https://hokage.shop/login.php">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://hokage.shop/login.php">
+    <meta property="og:title" content="تسجيل الدخول لموقع انمي ديفي | DaVYANimE">
+    <meta property="og:description" content="سجل دخولك إلى موقع انمي ديفي لمشاهدة وتحميل الأنمي المترجمة بجودة عالية. استمتع بتجربة مشاهدة مخصصة مع قائمة المتابعة.">
+    <meta property="og:image" content="https://hokage.shop/images/logo.png">
+    <meta property="og:site_name" content="DaVYANimE">
+    <meta property="og:locale" content="ar_SA">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://hokage.shop/login.php">
+    <meta name="twitter:title" content="تسجيل الدخول لموقع انمي ديفي | DaVYANimE">
+    <meta name="twitter:description" content="سجل دخولك إلى موقع انمي ديفي لمشاهدة وتحميل الأنمي المترجمة بجودة عالية. استمتع بتجربة مشاهدة مخصصة مع قائمة المتابعة.">
+    <meta name="twitter:image" content="https://hokage.shop/images/logo.png">
+    
     <link rel="icon" type="image/png" href="Favicon.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/font-awesome.min.css">

@@ -46,6 +46,12 @@
 		if(!r.ok) throw new Error('failed '+path); 
 		return r.json(); 
 	}
+	
+	async function loadJSON(path){ 
+		var r = await fetch(path, {cache: 'no-cache'}); 
+		if(!r.ok) throw new Error('failed '+path); 
+		return r.json(); 
+	}
 
 	async function getMaxIndexFromSummary(summaryPath, partPrefix){
 		try{
@@ -163,7 +169,53 @@
 \t\t\t\t</div>';
 	}
 
+	// Ultra-fast loading using index.json files
+	async function loadFromIndexFiles(){
+		try{
+			// Load both index files in parallel for maximum speed
+			var [completedIndex, airingIndex] = await Promise.all([
+				loadJSON('anime_completed/index.json'),
+				loadJSON('anime_airing/index.json')
+			]);
+			
+			var allAnime = [];
+			
+			// Process completed anime from index
+			if(completedIndex && completedIndex['الفهرس']){
+				var completedAnime = Object.keys(completedIndex['الفهرس']).map(function(title){
+					return { title: title, 'حالة الأنمي': 'مكتمل', type: 'completed' };
+				});
+				allAnime = allAnime.concat(completedAnime);
+			}
+			
+			// Process airing anime from index
+			if(airingIndex && airingIndex['الفهرس']){
+				var airingAnime = Object.keys(airingIndex['الفهرس']).map(function(title){
+					return { title: title, 'حالة الأنمي': 'يعرض الان', type: 'airing' };
+				});
+				allAnime = allAnime.concat(airingAnime);
+			}
+			
+			return allAnime;
+		}catch(e){
+			console.warn('Failed to load from index files:', e);
+			return null;
+		}
+	}
+
 	async function loadAllAnimeData(progressCb){
+		// Try ultra-fast loading from index files first
+		try{
+			var indexData = await loadFromIndexFiles();
+			if(indexData && indexData.length > 0){
+				if(progressCb) progressCb(indexData, true);
+				// Cache the index data for next time
+				cacheSetAll(indexData);
+				return indexData;
+			}
+		}catch(e){}
+		
+		// Fallback to regular cache
 		var cached = cacheGetAll();
 		if(cached && Array.isArray(cached.data) && cached.data.length){ 
 			if(progressCb) progressCb(cached.data, true); 
@@ -312,7 +364,7 @@
 
 	var ALL_ANIME = [];
 	var IS_LOADING = false;
-	var PER_PAGE = 18; // 18 anime per page like animes.php
+	var PER_PAGE = 24; // 24 anime per page
 	var CURRENT_PAGE = 1;
 
 	window.addEventListener('DOMContentLoaded', async function(){
@@ -324,6 +376,26 @@
 		}
 
 		IS_LOADING = true;
+
+		// Try instant loading from cache first
+		try{
+			var cached = cacheGetAll();
+			if(cached && Array.isArray(cached.data) && cached.data.length){
+				ALL_ANIME = cached.data.slice();
+				var results = searchAnime(ALL_ANIME, searchQuery);
+				renderResults(results, searchQuery, CURRENT_PAGE);
+				IS_LOADING = false;
+				// Load fresh data in background
+				loadAllAnimeData(function(cur, fromCache){
+					if(!fromCache){
+						ALL_ANIME = cur.slice();
+						var results = searchAnime(ALL_ANIME, searchQuery);
+						renderResults(results, searchQuery, CURRENT_PAGE);
+					}
+				});
+				return;
+			}
+		}catch(e){}
 
 		try{
 			await loadAllAnimeData(function(cur, fromCache){

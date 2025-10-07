@@ -29,7 +29,8 @@ require_once 'functions.php';
 	$fullEpisodeTitle = $animeTitle . ' - ' . $episodeNumber;
 	
 	// إنشاء URL المطلق
-	$episodeUrl = getAbsoluteUrl($_SERVER['REQUEST_URI']);
+	$cleanUri = cleanPath($_SERVER['REQUEST_URI']);
+	$episodeUrl = getSiteUrl($cleanUri);
 	
 	// تنظيف النصوص للـ SEO
 	$seoTitle = cleanSEOText($fullEpisodeTitle);
@@ -48,7 +49,7 @@ require_once 'functions.php';
 	<meta property="og:url" content="<?php echo htmlspecialchars($episodeUrl); ?>">
 	<meta property="og:title" content="<?php echo htmlspecialchars($seoTitle); ?> - DaVYANimE">
 	<meta property="og:description" content="<?php echo htmlspecialchars($seoDescription); ?>">
-	<meta property="og:image" content="<?php echo htmlspecialchars(getAbsoluteUrl($episodeImage)); ?>">
+	<meta property="og:image" content="<?php echo htmlspecialchars(getSiteUrl($episodeImage)); ?>">
 	<meta property="og:site_name" content="DaVYANimE - انمي ديفي">
 	<meta property="og:locale" content="ar_AR">
 	<meta property="video:series" content="<?php echo htmlspecialchars($animeTitle); ?>">
@@ -59,7 +60,7 @@ require_once 'functions.php';
 	<meta property="twitter:url" content="<?php echo htmlspecialchars($episodeUrl); ?>">
 	<meta property="twitter:title" content="<?php echo htmlspecialchars($seoTitle); ?> - DaVYANimE">
 	<meta property="twitter:description" content="<?php echo htmlspecialchars($seoDescription); ?>">
-	<meta property="twitter:image" content="<?php echo htmlspecialchars(getAbsoluteUrl($episodeImage)); ?>">
+	<meta property="twitter:image" content="<?php echo htmlspecialchars(getSiteUrl($episodeImage)); ?>">
 	
 	<!-- Additional SEO -->
 	<link rel="canonical" href="<?php echo htmlspecialchars($episodeUrl); ?>">
@@ -71,7 +72,7 @@ require_once 'functions.php';
 		"@type": "TVEpisode",
 		"name": "<?php echo htmlspecialchars($seoTitle); ?>",
 		"description": "<?php echo htmlspecialchars($seoDescription); ?>",
-		"image": "<?php echo htmlspecialchars(getAbsoluteUrl($episodeImage)); ?>",
+		"image": "<?php echo htmlspecialchars(getSiteUrl($episodeImage)); ?>",
 		"url": "<?php echo htmlspecialchars($episodeUrl); ?>",
 		"episodeNumber": "<?php echo htmlspecialchars($episodeNumber); ?>",
 		"partOfSeries": {
@@ -81,7 +82,7 @@ require_once 'functions.php';
 		"provider": {
 			"@type": "Organization",
 			"name": "DaVYANimE",
-			"url": "<?php echo getAbsoluteUrl(); ?>"
+			"url": "<?php echo getSiteUrl(); ?>"
 		}
 	}
 	</script>

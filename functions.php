@@ -1322,6 +1322,19 @@ function getAbsoluteUrl($path = '') {
     return $protocol . '://' . $host . $dir . ($path ? '/' . ltrim($path, '/') : '');
 }
 
+// دالة للحصول على الدومين الثابت للموقع
+function getSiteUrl($path = '') {
+    $baseUrl = 'https://hokage.shop';
+    return $baseUrl . ($path ? '/' . ltrim($path, '/') : '');
+}
+
+// دالة لتنظيف المسار من مجلدات التطوير
+function cleanPath($path) {
+    // إزالة مجلدات التطوير مثل llll, test, dev, etc.
+    $path = preg_replace('#^/(llll|test|dev|localhost|staging)/?#', '/', $path);
+    return $path;
+}
+
 // دالة لتنظيف النص للـ SEO
 function cleanSEOText($text, $maxLength = 160) {
     $text = strip_tags($text);
@@ -1558,5 +1571,485 @@ function generateAnimeSEODescription($animeData, $animeName = null) {
     }
     
     return $seoDescription;
+}
+
+// ===== دوال SEO متقدمة للصفحة الرئيسية =====
+
+// دالة لإنشاء عنوان SEO ديناميكي للصفحة الرئيسية
+function generateHomeSEOTitle($currentYear = null, $nextYear = null) {
+    if (!$currentYear) $currentYear = date('Y');
+    if (!$nextYear) $nextYear = $currentYear + 1;
+    
+    $titles = [
+        "DaVYANimE - مشاهدة وتحميل الانمي المترجم اون لاين",
+        "DaVYANimE - مشاهدة وتحميل الانمي المترجم اون لاين",
+    ];
+    
+    // اختيار عنوان عشوائي أو حسب الوقت
+    $index = date('j') % count($titles);
+    return $titles[$index];
+}
+
+// دالة لإنشاء وصف SEO ديناميكي للصفحة الرئيسية
+function generateHomeSEODescription($currentYear = null, $nextYear = null) {
+    if (!$currentYear) $currentYear = date('Y');
+    if (!$nextYear) $nextYear = $currentYear + 1;
+    
+    $descriptions = [
+        "موقع انمي ديفي - شاهد وتحميل أحدث الأنمي المترجمة بجودة عالية مجاناً. جميع حلقات الأنمي الجديدة والمكتملة متاحة للعرض المباشر. أفضل موقع انمي عربي مع ترجمة احترافية.",
+        "شاهد أحدث الأنمي المترجمة بالعربية بجودة HD مجاناً. موقع انمي ديفي يوفر لك أفضل تجربة مشاهدة مع ترجمة احترافية وواجهة سهلة الاستخدام.",
+        "انمي مترجم عربي - شاهد وتحميل الأنمي الجديدة والمكتملة بجودة عالية. موقع انمي ديفي يقدم لك أحدث حلقات الأنمي مع ترجمة عربية احترافية.",
+        "أفضل موقع انمي عربي - شاهد الأنمي المترجمة مجاناً بجودة عالية. موقع انمي ديفي يوفر لك تجربة مشاهدة مثالية مع ترجمة احترافية.",
+        "انمي اون لاين - شاهد وتحميل الأنمي المترجمة بالعربية. موقع انمي ديفي يقدم لك أحدث حلقات الأنمي مع ترجمة عربية احترافية."
+    ];
+    
+    // اختيار وصف عشوائي أو حسب الوقت
+    $index = date('n') % count($descriptions);
+    return $descriptions[$index];
+}
+
+// دالة لإنشاء كلمات مفتاحية ديناميكية للصفحة الرئيسية
+function generateHomeSEOKeywords($currentYear = null, $nextYear = null) {
+    if (!$currentYear) $currentYear = date('Y');
+    if (!$nextYear) $nextYear = $currentYear + 1;
+    
+    $baseKeywords = [
+        'انمي', 'مشاهدة انمي', 'تحميل انمي', 'انمي مترجم', 'انمي اون لاين', 'انمي عربي',
+        'انمي جديد', "انمي {$currentYear}", "انمي {$nextYear}", 'انمي مجاني', 'انمي HD',
+        'انمي بجودة عالية', 'انمي مدبلج', 'انمي ياباني', 'انمي كوري', 'انمي صيني',
+        'انمي مترجم عربي', 'انمي مدبلج عربي', 'انمي ياباني مترجم', 'انمي كوري مترجم',
+        'انمي صيني مترجم', 'انمي تايلندي مترجم', 'انمي هندي مترجم', 'انمي امريكي مترجم',
+        'انمي اوروبي مترجم', 'انمي عالمي مترجم', 'انمي اسيوي مترجم', 'انمي شرق اسيوي مترجم',
+        'انمي جنوب شرق اسيوي مترجم', 'انمي شرق اوسطي مترجم', 'انمي شمال افريقي مترجم',
+        'انمي جنوب افريقي مترجم', 'انمي امريكا الشمالية مترجم', 'انمي امريكا الجنوبية مترجم',
+        'انمي استراليا مترجم', 'انمي نيوزيلندا مترجم', 'انمي المحيط الهادئ مترجم',
+        'انمي المحيط الاطلسي مترجم', 'انمي المحيط الهندي مترجم', 'انمي البحر المتوسط مترجم',
+        'انمي البحر الاحمر مترجم', 'انمي الخليج العربي مترجم', 'انمي الخليج الفارسي مترجم',
+        'انمي الخليج العماني مترجم', 'انمي الخليج الكويتي مترجم', 'انمي الخليج القطري مترجم',
+        'انمي الخليج البحريني مترجم', 'انمي الخليج الاماراتي مترجم', 'انمي الخليج السعودي مترجم',
+        'انمي الخليج اليمني مترجم', 'انمي مجاني مترجم', 'انمي مترجم عربي مجاني',
+        'انمي مدبلج عربي مجاني', 'انمي ياباني مترجم مجاني', 'انمي كوري مترجم مجاني',
+        'انمي صيني مترجم مجاني', 'انمي تايلندي مترجم مجاني', 'انمي هندي مترجم مجاني',
+        'انمي امريكي مترجم مجاني', 'انمي اوروبي مترجم مجاني', 'انمي عالمي مترجم مجاني',
+        'انمي اسيوي مترجم مجاني', 'انمي شرق اسيوي مترجم مجاني', 'انمي جنوب شرق اسيوي مترجم مجاني',
+        'انمي شرق اوسطي مترجم مجاني', 'انمي شمال افريقي مترجم مجاني', 'انمي جنوب افريقي مترجم مجاني',
+        'انمي امريكا الشمالية مترجم مجاني', 'انمي امريكا الجنوبية مترجم مجاني', 'انمي استراليا مترجم مجاني',
+        'انمي نيوزيلندا مترجم مجاني', 'انمي المحيط الهادئ مترجم مجاني', 'انمي المحيط الاطلسي مترجم مجاني',
+        'انمي المحيط الهندي مترجم مجاني', 'انمي البحر المتوسط مترجم مجاني', 'انمي البحر الاحمر مترجم مجاني',
+        'انمي الخليج العربي مترجم مجاني', 'انمي الخليج الفارسي مترجم مجاني', 'انمي الخليج العماني مترجم مجاني',
+        'انمي الخليج الكويتي مترجم مجاني', 'انمي الخليج القطري مترجم مجاني', 'انمي الخليج البحريني مترجم مجاني',
+        'انمي الخليج الاماراتي مترجم مجاني', 'انمي الخليج السعودي مترجم مجاني', 'انمي الخليج اليمني مترجم مجاني',
+        'DaVYANimE', 'انمي ديفي', 'موقع انمي', 'انمي عربي مجاني', 'انمي مترجم مجاني',
+        // كلمات مفتاحية جديدة حسب الطلب
+        'انمي اكشن', 'انمي دراما', 'انمي مترجم', 'انمي نارونو', 'انمي ون بيس',
+        'انمي اكشن مترجم', 'انمي دراما مترجم', 'انمي نارونو مترجم', 'انمي ون بيس مترجم',
+        'انمي اكشن عربي', 'انمي دراما عربي', 'انمي نارونو عربي', 'انمي ون بيس عربي',
+        'انمي اكشن مجاني', 'انمي دراما مجاني', 'انمي نارونو مجاني', 'انمي ون بيس مجاني',
+        'انمي اكشن اون لاين', 'انمي دراما اون لاين', 'انمي نارونو اون لاين', 'انمي ون بيس اون لاين',
+        'انمي اكشن HD', 'انمي دراما HD', 'انمي نارونو HD', 'انمي ون بيس HD',
+        'انمي اكشن بجودة عالية', 'انمي دراما بجودة عالية', 'انمي نارونو بجودة عالية', 'انمي ون بيس بجودة عالية',
+        'انمي اكشن ياباني', 'انمي دراما ياباني', 'انمي نارونو ياباني', 'انمي ون بيس ياباني',
+        'انمي اكشن مترجم عربي', 'انمي دراما مترجم عربي', 'انمي نارونو مترجم عربي', 'انمي ون بيس مترجم عربي',
+        'انمي اكشن مدبلج', 'انمي دراما مدبلج', 'انمي نارونو مدبلج', 'انمي ون بيس مدبلج',
+        'انمي اكشن مجاني مترجم', 'انمي دراما مجاني مترجم', 'انمي نارونو مجاني مترجم', 'انمي ون بيس مجاني مترجم',
+        'انمي اكشن مجاني عربي', 'انمي دراما مجاني عربي', 'انمي نارونو مجاني عربي', 'انمي ون بيس مجاني عربي',
+        'انمي اكشن مجاني HD', 'انمي دراما مجاني HD', 'انمي نارونو مجاني HD', 'انمي ون بيس مجاني HD',
+        'انمي اكشن مجاني بجودة عالية', 'انمي دراما مجاني بجودة عالية', 'انمي نارونو مجاني بجودة عالية', 'انمي ون بيس مجاني بجودة عالية',
+        'انمي اكشن مجاني ياباني', 'انمي دراما مجاني ياباني', 'انمي نارونو مجاني ياباني', 'انمي ون بيس مجاني ياباني',
+        'انمي اكشن مجاني مترجم عربي', 'انمي دراما مجاني مترجم عربي', 'انمي نارونو مجاني مترجم عربي', 'انمي ون بيس مجاني مترجم عربي',
+        'انمي اكشن مجاني مدبلج', 'انمي دراما مجاني مدبلج', 'انمي نارونو مجاني مدبلج', 'انمي ون بيس مجاني مدبلج',
+        'انمي اكشن مجاني مترجم', 'انمي دراما مجاني مترجم', 'انمي نارونو مجاني مترجم', 'انمي ون بيس مجاني مترجم',
+        'انمي اكشن مجاني عربي', 'انمي دراما مجاني عربي', 'انمي نارونو مجاني عربي', 'انمي ون بيس مجاني عربي',
+        'انمي اكشن مجاني HD', 'انمي دراما مجاني HD', 'انمي نارونو مجاني HD', 'انمي ون بيس مجاني HD',
+        'انمي اكشن مجاني بجودة عالية', 'انمي دراما مجاني بجودة عالية', 'انمي نارونو مجاني بجودة عالية', 'انمي ون بيس مجاني بجودة عالية',
+        'انمي اكشن مجاني ياباني', 'انمي دراما مجاني ياباني', 'انمي نارونو مجاني ياباني', 'انمي ون بيس مجاني ياباني',
+        'انمي اكشن مجاني مترجم عربي', 'انمي دراما مجاني مترجم عربي', 'انمي نارونو مجاني مترجم عربي', 'انمي ون بيس مجاني مترجم عربي',
+        'انمي اكشن مجاني مدبلج', 'انمي دراما مجاني مدبلج', 'انمي نارونو مجاني مدبلج', 'انمي ون بيس مجاني مدبلج'
+    ];
+    
+    // إضافة كلمات مفتاحية حسب الوقت
+    $timeKeywords = [];
+    $hour = date('H');
+    $day = date('N'); // 1-7 (الاثنين-الأحد)
+    $month = date('n');
+    
+    // كلمات مفتاحية حسب الوقت
+    if ($hour >= 6 && $hour < 12) {
+        $timeKeywords[] = 'انمي صباحي';
+    } elseif ($hour >= 12 && $hour < 18) {
+        $timeKeywords[] = 'انمي بعد الظهر';
+    } elseif ($hour >= 18 && $hour < 24) {
+        $timeKeywords[] = 'انمي مسائي';
+    } else {
+        $timeKeywords[] = 'انمي ليلي';
+    }
+    
+    // كلمات مفتاحية حسب اليوم
+    $dayKeywords = [
+        1 => 'انمي الاثنين', 2 => 'انمي الثلاثاء', 3 => 'انمي الاربعاء',
+        4 => 'انمي الخميس', 5 => 'انمي الجمعة', 6 => 'انمي السبت', 7 => 'انمي الاحد'
+    ];
+    if (isset($dayKeywords[$day])) {
+        $timeKeywords[] = $dayKeywords[$day];
+    }
+    
+    // كلمات مفتاحية حسب الشهر
+    $monthKeywords = [
+        1 => 'انمي يناير', 2 => 'انمي فبراير', 3 => 'انمي مارس', 4 => 'انمي ابريل',
+        5 => 'انمي مايو', 6 => 'انمي يونيو', 7 => 'انمي يوليو', 8 => 'انمي اغسطس',
+        9 => 'انمي سبتمبر', 10 => 'انمي اكتوبر', 11 => 'انمي نوفمبر', 12 => 'انمي ديسمبر'
+    ];
+    if (isset($monthKeywords[$month])) {
+        $timeKeywords[] = $monthKeywords[$month];
+    }
+    
+    // دمج الكلمات المفتاحية
+    $allKeywords = array_merge($baseKeywords, $timeKeywords);
+    
+    // إزالة التكرار
+    $allKeywords = array_unique($allKeywords);
+    
+    return implode(', ', $allKeywords);
+}
+
+// دالة لإنشاء JSON-LD متقدم للصفحة الرئيسية
+function generateHomeJSONLD($pageUrl, $cleanTitle, $cleanDescription, $currentYear = null) {
+    if (!$currentYear) $currentYear = date('Y');
+    
+    $jsonld = [
+        '@context' => 'https://schema.org',
+        '@type' => 'WebSite',
+        'name' => 'DaVYANimE',
+        'alternateName' => 'DaVYANimE - مشاهدة وتحميل الانمي المترجم اون لاين',
+        'url' => $pageUrl,
+        'description' => $cleanDescription,
+        'inLanguage' => 'ar',
+        'potentialAction' => [
+            '@type' => 'SearchAction',
+            'target' => getSiteUrl('search.php?s={search_term_string}'),
+            'query-input' => 'required name=search_term_string'
+        ],
+        'publisher' => [
+            '@type' => 'Organization',
+            'name' => 'DaVYANimE',
+            'url' => getSiteUrl(),
+            'logo' => [
+                '@type' => 'ImageObject',
+                'url' => getSiteUrl('images/logo.png')
+            ],
+            'contactPoint' => [
+                '@type' => 'ContactPoint',
+                'contactType' => 'customer service',
+                'availableLanguage' => 'Arabic'
+            ],
+            'sameAs' => [
+                'https://t.me/EgyptianHokage',
+                'https://youtube.com/@khaled-egyptianhokage'
+            ]
+        ],
+        'mainEntity' => [
+            '@type' => 'ItemList',
+            'name' => 'قائمة الأنمي المترجمة',
+            'description' => 'مجموعة شاملة من الأنمي المترجمة بجودة عالية',
+            'numberOfItems' => '1000+',
+            'itemListElement' => [
+                [
+                    '@type' => 'ListItem',
+                    'position' => 1,
+                    'name' => 'الأنمي الجديدة',
+                    'url' => getSiteUrl('animes.php?filter=airing')
+                ],
+                [
+                    '@type' => 'ListItem',
+                    'position' => 2,
+                    'name' => 'أفلام الأنمي',
+                    'url' => getSiteUrl('animes.php?filter=movies')
+                ],
+                [
+                    '@type' => 'ListItem',
+                    'position' => 3,
+                    'name' => 'المدونة',
+                    'url' => getSiteUrl('blog.php')
+                ]
+            ]
+        ],
+        'breadcrumb' => [
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => [
+                [
+                    '@type' => 'ListItem',
+                    'position' => 1,
+                    'name' => 'الرئيسية',
+                    'item' => $pageUrl
+                ]
+            ]
+        ],
+        'offers' => [
+            '@type' => 'Offer',
+            'price' => '0',
+            'priceCurrency' => 'USD',
+            'description' => 'مشاهدة الأنمي مجاناً'
+        ]
+    ];
+    
+    return json_encode($jsonld, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+}
+
+// دالة لإنشاء Open Graph متقدم
+function generateHomeOpenGraph($pageUrl, $cleanTitle, $cleanDescription, $cleanKeywords) {
+    return [
+        'og:type' => 'website',
+        'og:url' => $pageUrl,
+        'og:title' => $cleanTitle,
+        'og:description' => $cleanDescription,
+        'og:image' => getSiteUrl('images/logo.png'),
+        'og:image:width' => '1200',
+        'og:image:height' => '630',
+        'og:image:alt' => 'DaVYANimE - مشاهدة وتحميل الانمي المترجم اون لاين',
+        'og:site_name' => 'DaVYANimE',
+        'og:locale' => 'ar_SA',
+        'og:locale:alternate' => 'en_US',
+        'article:author' => 'DaVYANimE',
+        'article:section' => 'انمي',
+        'article:tag' => $cleanKeywords
+    ];
+}
+
+// دالة لإنشاء Twitter Cards متقدمة
+function generateHomeTwitterCards($pageUrl, $cleanTitle, $cleanDescription) {
+    return [
+        'twitter:card' => 'summary_large_image',
+        'twitter:url' => $pageUrl,
+        'twitter:title' => $cleanTitle,
+        'twitter:description' => $cleanDescription,
+        'twitter:image' => getSiteUrl('images/logo.png'),
+        'twitter:image:alt' => 'DaVYANimE - مشاهدة وتحميل الانمي المترجم اون لاين',
+        'twitter:site' => '@DaVYANimE',
+        'twitter:creator' => '@EgyptianHokage',
+        'twitter:domain' => 'hokage.shop'
+    ];
+}
+
+// دالة لإنشاء SEO شامل للصفحة الرئيسية
+function generateHomeSEO($currentYear = null, $nextYear = null) {
+    if (!$currentYear) $currentYear = date('Y');
+    if (!$nextYear) $nextYear = $currentYear + 1;
+    
+    // إنشاء البيانات الأساسية
+    $seoTitle = generateHomeSEOTitle($currentYear, $nextYear);
+    $seoDescription = generateHomeSEODescription($currentYear, $nextYear);
+    $seoKeywords = generateHomeSEOKeywords($currentYear, $nextYear);
+    
+    // تنظيف النصوص
+    $cleanTitle = cleanSEOText($seoTitle);
+    $cleanDescription = cleanSEOText($seoDescription, 160);
+    $cleanKeywords = cleanSEOText($seoKeywords, 500);
+    
+    // إنشاء URL
+    $cleanUri = cleanPath($_SERVER['REQUEST_URI']);
+    $pageUrl = getSiteUrl($cleanUri);
+    
+    // إنشاء البيانات المتقدمة
+    $openGraph = generateHomeOpenGraph($pageUrl, $cleanTitle, $cleanDescription, $cleanKeywords);
+    $twitterCards = generateHomeTwitterCards($pageUrl, $cleanTitle, $cleanDescription);
+    $jsonld = generateHomeJSONLD($pageUrl, $cleanTitle, $cleanDescription, $currentYear);
+    
+    return [
+        'title' => $cleanTitle,
+        'description' => $cleanDescription,
+        'keywords' => $cleanKeywords,
+        'url' => $pageUrl,
+        'openGraph' => $openGraph,
+        'twitterCards' => $twitterCards,
+        'jsonld' => $jsonld
+    ];
+}
+
+// ===== دوال SEO متقدمة لصفحة animes.php =====
+
+// دالة لإنشاء SEO لصفحة قائمة الأنمي
+function generateAnimesSEO($filter = '') {
+    $currentYear = date('Y');
+    $nextYear = $currentYear + 1;
+    
+    // تحديد العنوان والوصف حسب الفلتر
+    $titles = [
+        'airing' => ' يعرض الآن - DaVYANimE',
+        'movies' => 'أفلام الأنمي - DaVYANimE',
+        'completed' => 'الأنمي المكتملة - DaVYANimE',
+        'default' => 'قائمة الأنمي - DaVYANimE'
+    ];
+    
+    $descriptions = [
+        'airing' => "شاهد أحدث الأنمي التي تعرض حالياً مترجمة بالعربية بجودة عالية. DaVYANimE يقدم لك أفضل تجربة مشاهدة مع ترجمة احترافية.",
+        'movies' => "شاهد أفضل أفلام الأنمي المترجمة بالعربية بجودة عالية. DaVYANimE يقدم لك مجموعة شاملة من أفلام الأنمي مع ترجمة عربية احترافية.",
+        'completed' => "شاهد الأنمي المكتملة مترجمة بالعربية بجودة عالية. DaVYANimE يقدم لك مجموعة شاملة من الأنمي المكتملة مع ترجمة عربية احترافية.",
+        'default' => "شاهد جميع الأنمي المترجمة بجودة عالية في DaVYANimE. مجموعة شاملة من الأنمي مع ترجمة عربية احترافية."
+    ];
+    
+    $keywords = [
+        'airing' => "انمي يعرض الان, انمي جديد, انمي {$currentYear}, انمي {$nextYear}, انمي اكشن, انمي دراما, انمي مترجم, انمي عربي, انمي مجاني, انمي HD, انمي بجودة عالية, انمي ياباني, انمي كوري, انمي صيني, انمي نارونو, انمي ون بيس, انمي اكشن مترجم, انمي دراما مترجم, انمي نارونو مترجم, انمي ون بيس مترجم, انمي اكشن عربي, انمي دراما عربي, انمي نارونو عربي, انمي ون بيس عربي, انمي اكشن مجاني, انمي دراما مجاني, انمي نارونو مجاني, انمي ون بيس مجاني, انمي اكشن اون لاين, انمي دراما اون لاين, انمي نارونو اون لاين, انمي ون بيس اون لاين, انمي اكشن HD, انمي دراما HD, انمي نارونو HD, انمي ون بيس HD, انمي اكشن بجودة عالية, انمي دراما بجودة عالية, انمي نارونو بجودة عالية, انمي ون بيس بجودة عالية, انمي اكشن ياباني, انمي دراما ياباني, انمي نارونو ياباني, انمي ون بيس ياباني, انمي اكشن مترجم عربي, انمي دراما مترجم عربي, انمي نارونو مترجم عربي, انمي ون بيس مترجم عربي, انمي اكشن مدبلج, انمي دراما مدبلج, انمي نارونو مدبلج, انمي ون بيس مدبلج, انمي اكشن مجاني مترجم, انمي دراما مجاني مترجم, انمي نارونو مجاني مترجم, انمي ون بيس مجاني مترجم, انمي اكشن مجاني عربي, انمي دراما مجاني عربي, انمي نارونو مجاني عربي, انمي ون بيس مجاني عربي, انمي اكشن مجاني HD, انمي دراما مجاني HD, انمي نارونو مجاني HD, انمي ون بيس مجاني HD, انمي اكشن مجاني بجودة عالية, انمي دراما مجاني بجودة عالية, انمي نارونو مجاني بجودة عالية, انمي ون بيس مجاني بجودة عالية, انمي اكشن مجاني ياباني, انمي دراما مجاني ياباني, انمي نارونو مجاني ياباني, انمي ون بيس مجاني ياباني, انمي اكشن مجاني مترجم عربي, انمي دراما مجاني مترجم عربي, انمي نارونو مجاني مترجم عربي, انمي ون بيس مجاني مترجم عربي, انمي اكشن مجاني مدبلج, انمي دراما مجاني مدبلج, انمي نارونو مجاني مدبلج, انمي ون بيس مجاني مدبلج, DaVYANimE, انمي ديفي, موقع انمي, انمي عربي مجاني, انمي مترجم مجاني",
+        'movies' => "افلام انمي, انمي فيلم, انمي سينما, افلام انمي مترجم, افلام انمي عربي, افلام انمي مجاني, افلام انمي HD, افلام انمي بجودة عالية, افلام انمي ياباني, افلام انمي كوري, افلام انمي صيني, افلام انمي مترجم عربي, افلام انمي مدبلج, افلام انمي مجاني مترجم, افلام انمي مجاني عربي, افلام انمي مجاني HD, افلام انمي مجاني بجودة عالية, افلام انمي مجاني ياباني, افلام انمي مجاني مترجم عربي, افلام انمي مجاني مدبلج, DaVYANimE, انمي ديفي, موقع انمي, انمي عربي مجاني, انمي مترجم مجاني",
+        'completed' => "انمي مكتمل, انمي انتهى, انمي مكتمل مترجم, انمي مكتمل عربي, انمي مكتمل مجاني, انمي مكتمل HD, انمي مكتمل بجودة عالية, انمي مكتمل ياباني, انمي مكتمل كوري, انمي مكتمل صيني, انمي مكتمل مترجم عربي, انمي مكتمل مدبلج, انمي مكتمل مجاني مترجم, انمي مكتمل مجاني عربي, انمي مكتمل مجاني HD, انمي مكتمل مجاني بجودة عالية, انمي مكتمل مجاني ياباني, انمي مكتمل مجاني مترجم عربي, انمي مكتمل مجاني مدبلج, DaVYANimE, انمي ديفي, موقع انمي, انمي عربي مجاني, انمي مترجم مجاني",
+        'default' => "انمي, مشاهدة انمي, تحميل انمي, انمي مترجم, انمي اون لاين, انمي عربي, انمي جديد, انمي {$currentYear}, انمي {$nextYear}, انمي مجاني, انمي HD, انمي بجودة عالية, انمي مدبلج, انمي ياباني, انمي كوري, انمي صيني, انمي اكشن, انمي دراما, انمي نارونو, انمي ون بيس, انمي مترجم عربي, انمي مدبلج عربي, انمي ياباني مترجم, انمي كوري مترجم, انمي صيني مترجم, انمي اكشن مترجم, انمي دراما مترجم, انمي نارونو مترجم, انمي ون بيس مترجم, انمي اكشن عربي, انمي دراما عربي, انمي نارونو عربي, انمي ون بيس عربي, انمي اكشن مجاني, انمي دراما مجاني, انمي نارونو مجاني, انمي ون بيس مجاني, انمي اكشن اون لاين, انمي دراما اون لاين, انمي نارونو اون لاين, انمي ون بيس اون لاين, انمي اكشن HD, انمي دراما HD, انمي نارونو HD, انمي ون بيس HD, انمي اكشن بجودة عالية, انمي دراما بجودة عالية, انمي نارونو بجودة عالية, انمي ون بيس بجودة عالية, انمي اكشن ياباني, انمي دراما ياباني, انمي نارونو ياباني, انمي ون بيس ياباني, انمي اكشن مترجم عربي, انمي دراما مترجم عربي, انمي نارونو مترجم عربي, انمي ون بيس مترجم عربي, انمي اكشن مدبلج, انمي دراما مدبلج, انمي نارونو مدبلج, انمي ون بيس مدبلج, انمي اكشن مجاني مترجم, انمي دراما مجاني مترجم, انمي نارونو مجاني مترجم, انمي ون بيس مجاني مترجم, انمي اكشن مجاني عربي, انمي دراما مجاني عربي, انمي نارونو مجاني عربي, انمي ون بيس مجاني عربي, انمي اكشن مجاني HD, انمي دراما مجاني HD, انمي نارونو مجاني HD, انمي ون بيس مجاني HD, انمي اكشن مجاني بجودة عالية, انمي دراما مجاني بجودة عالية, انمي نارونو مجاني بجودة عالية, انمي ون بيس مجاني بجودة عالية, انمي اكشن مجاني ياباني, انمي دراما مجاني ياباني, انمي نارونو مجاني ياباني, انمي ون بيس مجاني ياباني, انمي اكشن مجاني مترجم عربي, انمي دراما مجاني مترجم عربي, انمي نارونو مجاني مترجم عربي, انمي ون بيس مجاني مترجم عربي, انمي اكشن مجاني مدبلج, انمي دراما مجاني مدبلج, انمي نارونو مجاني مدبلج, انمي ون بيس مجاني مدبلج, DaVYANimE, انمي ديفي, موقع انمي, انمي عربي مجاني, انمي مترجم مجاني"
+    ];
+    
+    $title = $titles[$filter] ?? $titles['default'];
+    $description = $descriptions[$filter] ?? $descriptions['default'];
+    $keywordString = $keywords[$filter] ?? $keywords['default'];
+    
+    // تنظيف النصوص
+    $cleanTitle = cleanSEOText($title);
+    $cleanDescription = cleanSEOText($description, 160);
+    $cleanKeywords = cleanSEOText($keywordString, 500);
+    
+    // إنشاء URL
+    $cleanUri = cleanPath($_SERVER['REQUEST_URI']);
+    $pageUrl = getSiteUrl($cleanUri);
+    
+    // إنشاء Open Graph
+    $openGraph = [
+        'og:type' => 'website',
+        'og:url' => $pageUrl,
+        'og:title' => $cleanTitle,
+        'og:description' => $cleanDescription,
+        'og:image' => getSiteUrl('images/thumbnail-default-category.png'),
+        'og:image:width' => '1200',
+        'og:image:height' => '630',
+        'og:image:alt' => 'DaVYANimE - مشاهدة وتحميل الانمي المترجم اون لاين',
+        'og:site_name' => 'DaVYANimE',
+        'og:locale' => 'ar_SA',
+        'og:locale:alternate' => 'en_US',
+        'article:author' => 'DaVYANimE',
+        'article:section' => 'انمي',
+        'article:tag' => $cleanKeywords
+    ];
+    
+    // إنشاء Twitter Cards
+    $twitterCards = [
+        'twitter:card' => 'summary_large_image',
+        'twitter:url' => $pageUrl,
+        'twitter:title' => $cleanTitle,
+        'twitter:description' => $cleanDescription,
+        'twitter:image' => getSiteUrl('images/thumbnail-default-category.png'),
+        'twitter:image:alt' => 'DaVYANimE - مشاهدة وتحميل الانمي المترجم اون لاين',
+        'twitter:site' => '@DaVYANimE',
+        'twitter:creator' => '@EgyptianHokage',
+        'twitter:domain' => 'hokage.shop'
+    ];
+    
+    // إنشاء JSON-LD
+    $jsonld = [
+        '@context' => 'https://schema.org',
+        '@type' => 'CollectionPage',
+        'name' => $cleanTitle,
+        'description' => $cleanDescription,
+        'url' => $pageUrl,
+        'mainEntity' => [
+            '@type' => 'ItemList',
+            'name' => $cleanTitle
+        ],
+        'provider' => [
+            '@type' => 'Organization',
+            'name' => 'DaVYANimE',
+            'url' => getSiteUrl()
+        ]
+    ];
+    
+    return [
+        'title' => $cleanTitle,
+        'description' => $cleanDescription,
+        'keywords' => $cleanKeywords,
+        'url' => $pageUrl,
+        'openGraph' => $openGraph,
+        'twitterCards' => $twitterCards,
+        'jsonld' => json_encode($jsonld, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)
+    ];
+}
+
+// ===== دوال SEO متقدمة لصفحة search.php =====
+
+// دالة لإنشاء SEO لصفحة البحث
+function generateSearchSEO($searchQuery = '') {
+    $currentYear = date('Y');
+    $nextYear = $currentYear + 1;
+    
+    if (!empty($searchQuery)) {
+        $title = 'نتائج البحث عن: ' . htmlspecialchars($searchQuery) . ' - DaVYANimE';
+        $description = 'نتائج البحث عن ' . htmlspecialchars($searchQuery) . ' في DaVYANimE - شاهد أحدث الأنمي بجودة عالية مع ترجمة عربية احترافية';
+        $keywords = 'بحث انمي, انمي عربي, انمي مترجم, انمي اونلاين, ' . htmlspecialchars($searchQuery) . ', انمي اكشن, انمي دراما, انمي نارونو, انمي ون بيس, انمي اكشن مترجم, انمي دراما مترجم, انمي نارونو مترجم, انمي ون بيس مترجم, انمي اكشن عربي, انمي دراما عربي, انمي نارونو عربي, انمي ون بيس عربي, انمي اكشن مجاني, انمي دراما مجاني, انمي نارونو مجاني, انمي ون بيس مجاني, انمي اكشن اون لاين, انمي دراما اون لاين, انمي نارونو اون لاين, انمي ون بيس اون لاين, انمي اكشن HD, انمي دراما HD, انمي نارونو HD, انمي ون بيس HD, انمي اكشن بجودة عالية, انمي دراما بجودة عالية, انمي نارونو بجودة عالية, انمي ون بيس بجودة عالية, انمي اكشن ياباني, انمي دراما ياباني, انمي نارونو ياباني, انمي ون بيس ياباني, انمي اكشن مترجم عربي, انمي دراما مترجم عربي, انمي نارونو مترجم عربي, انمي ون بيس مترجم عربي, انمي اكشن مدبلج, انمي دراما مدبلج, انمي نارونو مدبلج, انمي ون بيس مدبلج, انمي اكشن مجاني مترجم, انمي دراما مجاني مترجم, انمي نارونو مجاني مترجم, انمي ون بيس مجاني مترجم, انمي اكشن مجاني عربي, انمي دراما مجاني عربي, انمي نارونو مجاني عربي, انمي ون بيس مجاني عربي, انمي اكشن مجاني HD, انمي دراما مجاني HD, انمي نارونو مجاني HD, انمي ون بيس مجاني HD, انمي اكشن مجاني بجودة عالية, انمي دراما مجاني بجودة عالية, انمي نارونو مجاني بجودة عالية, انمي ون بيس مجاني بجودة عالية, انمي اكشن مجاني ياباني, انمي دراما مجاني ياباني, انمي نارونو مجاني ياباني, انمي ون بيس مجاني ياباني, انمي اكشن مجاني مترجم عربي, انمي دراما مجاني مترجم عربي, انمي نارونو مجاني مترجم عربي, انمي ون بيس مجاني مترجم عربي, انمي اكشن مجاني مدبلج, انمي دراما مجاني مدبلج, انمي نارونو مجاني مدبلج, انمي ون بيس مجاني مدبلج, DaVYANimE, انمي ديفي, موقع انمي, انمي عربي مجاني, انمي مترجم مجاني';
+    } else {
+        $title = 'البحث عن الأنمي - DaVYANimE';
+        $description = 'ابحث عن الأنمي المفضل لديك في DaVYANimE - شاهد أحدث الأنمي بجودة عالية مع ترجمة عربية احترافية';
+        $keywords = 'بحث انمي, انمي عربي, انمي مترجم, انمي اونلاين, انمي اكشن, انمي دراما, انمي نارونو, انمي ون بيس, انمي اكشن مترجم, انمي دراما مترجم, انمي نارونو مترجم, انمي ون بيس مترجم, انمي اكشن عربي, انمي دراما عربي, انمي نارونو عربي, انمي ون بيس عربي, انمي اكشن مجاني, انمي دراما مجاني, انمي نارونو مجاني, انمي ون بيس مجاني, انمي اكشن اون لاين, انمي دراما اون لاين, انمي نارونو اون لاين, انمي ون بيس اون لاين, انمي اكشن HD, انمي دراما HD, انمي نارونو HD, انمي ون بيس HD, انمي اكشن بجودة عالية, انمي دراما بجودة عالية, انمي نارونو بجودة عالية, انمي ون بيس بجودة عالية, انمي اكشن ياباني, انمي دراما ياباني, انمي نارونو ياباني, انمي ون بيس ياباني, انمي اكشن مترجم عربي, انمي دراما مترجم عربي, انمي نارونو مترجم عربي, انمي ون بيس مترجم عربي, انمي اكشن مدبلج, انمي دراما مدبلج, انمي نارونو مدبلج, انمي ون بيس مدبلج, انمي اكشن مجاني مترجم, انمي دراما مجاني مترجم, انمي نارونو مجاني مترجم, انمي ون بيس مجاني مترجم, انمي اكشن مجاني عربي, انمي دراما مجاني عربي, انمي نارونو مجاني عربي, انمي ون بيس مجاني عربي, انمي اكشن مجاني HD, انمي دراما مجاني HD, انمي نارونو مجاني HD, انمي ون بيس مجاني HD, انمي اكشن مجاني بجودة عالية, انمي دراما مجاني بجودة عالية, انمي نارونو مجاني بجودة عالية, انمي ون بيس مجاني بجودة عالية, انمي اكشن مجاني ياباني, انمي دراما مجاني ياباني, انمي نارونو مجاني ياباني, انمي ون بيس مجاني ياباني, انمي اكشن مجاني مترجم عربي, انمي دراما مجاني مترجم عربي, انمي نارونو مجاني مترجم عربي, انمي ون بيس مجاني مترجم عربي, انمي اكشن مجاني مدبلج, انمي دراما مجاني مدبلج, انمي نارونو مجاني مدبلج, انمي ون بيس مجاني مدبلج, DaVYANimE, انمي ديفي, موقع انمي, انمي عربي مجاني, انمي مترجم مجاني';
+    }
+    
+    // تنظيف النصوص
+    $cleanTitle = cleanSEOText($title);
+    $cleanDescription = cleanSEOText($description, 160);
+    $cleanKeywords = cleanSEOText($keywords, 500);
+    
+    // إنشاء URL
+    $cleanUri = cleanPath($_SERVER['REQUEST_URI']);
+    $pageUrl = getSiteUrl($cleanUri);
+    
+    // إنشاء Open Graph
+    $openGraph = [
+        'og:type' => 'website',
+        'og:url' => $pageUrl,
+        'og:title' => $cleanTitle,
+        'og:description' => $cleanDescription,
+        'og:image' => getSiteUrl('images/thumbnail-default-category.png'),
+        'og:image:width' => '1200',
+        'og:image:height' => '630',
+        'og:image:alt' => 'DaVYANimE - مشاهدة وتحميل الانمي المترجم اون لاين',
+        'og:site_name' => 'DaVYANimE',
+        'og:locale' => 'ar_SA',
+        'og:locale:alternate' => 'en_US',
+        'article:author' => 'DaVYANimE',
+        'article:section' => 'انمي',
+        'article:tag' => $cleanKeywords
+    ];
+    
+    // إنشاء Twitter Cards
+    $twitterCards = [
+        'twitter:card' => 'summary_large_image',
+        'twitter:url' => $pageUrl,
+        'twitter:title' => $cleanTitle,
+        'twitter:description' => $cleanDescription,
+        'twitter:image' => getSiteUrl('images/thumbnail-default-category.png'),
+        'twitter:image:alt' => 'DaVYANimE - مشاهدة وتحميل الانمي المترجم اون لاين',
+        'twitter:site' => '@DaVYANimE',
+        'twitter:creator' => '@EgyptianHokage',
+        'twitter:domain' => 'hokage.shop'
+    ];
+    
+    // إنشاء JSON-LD
+    $jsonld = [
+        '@context' => 'https://schema.org',
+        '@type' => 'SearchResultsPage',
+        'name' => $cleanTitle,
+        'description' => $cleanDescription,
+        'url' => $pageUrl,
+        'mainEntity' => [
+            '@type' => 'ItemList',
+            'name' => 'نتائج البحث عن الأنمي'
+        ],
+        'provider' => [
+            '@type' => 'Organization',
+            'name' => 'DaVYANimE',
+            'url' => getSiteUrl()
+        ]
+    ];
+    
+    return [
+        'title' => $cleanTitle,
+        'description' => $cleanDescription,
+        'keywords' => $cleanKeywords,
+        'url' => $pageUrl,
+        'openGraph' => $openGraph,
+        'twitterCards' => $twitterCards,
+        'jsonld' => json_encode($jsonld, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)
+    ];
 }
 ?>

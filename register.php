@@ -47,7 +47,30 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>إنشاء حساب  لموقع انمي ديفي | DaVYANimE</title>
+    <title>إنشاء حساب لموقع انمي ديفي | DaVYANimE</title>
+    <meta name="description" content="أنشئ حسابك في موقع انمي ديفي لمشاهدة وتحميل الأنمي المترجمة بجودة عالية. استمتع بتجربة مشاهدة مخصصة مع قائمة المتابعة.">
+    <meta name="keywords" content="إنشاء حساب, تسجيل, انمي ديفي, حساب مستخدم, انمي مترجم, انمي عربي, انمي جديد, انمي 2024, انمي 2025, انمي مجاني, انمي HD, انمي بجودة عالية, انمي مدبلج, انمي ياباني, انمي كوري, انمي صيني, انمي تايلندي, انمي هندي, انمي امريكي, انمي اوروبي, انمي عالمي, انمي اسيوي">
+    <meta name="author" content="DaVYANimE">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noindex, nofollow">
+    <link rel="canonical" href="https://hokage.shop/register.php">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://hokage.shop/register.php">
+    <meta property="og:title" content="إنشاء حساب لموقع انمي ديفي | DaVYANimE">
+    <meta property="og:description" content="أنشئ حسابك في موقع انمي ديفي لمشاهدة وتحميل الأنمي المترجمة بجودة عالية. استمتع بتجربة مشاهدة مخصصة مع قائمة المتابعة.">
+    <meta property="og:image" content="https://hokage.shop/images/logo.png">
+    <meta property="og:site_name" content="DaVYANimE">
+    <meta property="og:locale" content="ar_SA">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://hokage.shop/register.php">
+    <meta name="twitter:title" content="إنشاء حساب لموقع انمي ديفي | DaVYANimE">
+    <meta name="twitter:description" content="أنشئ حسابك في موقع انمي ديفي لمشاهدة وتحميل الأنمي المترجمة بجودة عالية. استمتع بتجربة مشاهدة مخصصة مع قائمة المتابعة.">
+    <meta name="twitter:image" content="https://hokage.shop/images/logo.png">
+    
     <link rel="icon" type="image/png" href="Favicon.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/font-awesome.min.css">

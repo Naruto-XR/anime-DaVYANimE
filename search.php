@@ -13,7 +13,8 @@ require_once 'functions.php';
     $searchQuery = isset($_GET['s']) ? trim($_GET['s']) : '';
     $searchTitle = 'نتائج البحث';
     $searchDescription = 'ابحث عن الأنمي المفضل لديك في موقع انمي ديفي';
-    $searchUrl = getAbsoluteUrl($_SERVER['REQUEST_URI']);
+    $cleanUri = cleanPath($_SERVER['REQUEST_URI']);
+    $searchUrl = getSiteUrl($cleanUri);
     
     if (!empty($searchQuery)) {
         $searchTitle = 'نتائج البحث عن: ' . htmlspecialchars($searchQuery);
@@ -41,7 +42,7 @@ require_once 'functions.php';
     <meta property="og:url" content="<?php echo htmlspecialchars($searchUrl); ?>">
     <meta property="og:title" content="<?php echo htmlspecialchars($seoTitle); ?> - DaVYANimE">
     <meta property="og:description" content="<?php echo htmlspecialchars($seoDescription); ?>">
-    <meta property="og:image" content="<?php echo htmlspecialchars(getAbsoluteUrl('images/thumbnail-default-category.png')); ?>">
+    <meta property="og:image" content="<?php echo htmlspecialchars(getSiteUrl('images/thumbnail-default-category.png')); ?>">
     <meta property="og:site_name" content="DaVYANimE - انمي ديفي">
     <meta property="og:locale" content="ar_AR">
     
@@ -50,7 +51,7 @@ require_once 'functions.php';
     <meta property="twitter:url" content="<?php echo htmlspecialchars($searchUrl); ?>">
     <meta property="twitter:title" content="<?php echo htmlspecialchars($seoTitle); ?> - DaVYANimE">
     <meta property="twitter:description" content="<?php echo htmlspecialchars($seoDescription); ?>">
-    <meta property="twitter:image" content="<?php echo htmlspecialchars(getAbsoluteUrl('images/thumbnail-default-category.png')); ?>">
+    <meta property="twitter:image" content="<?php echo htmlspecialchars(getSiteUrl('images/thumbnail-default-category.png')); ?>">
     
     <!-- Additional SEO -->
     <link rel="canonical" href="<?php echo htmlspecialchars($searchUrl); ?>">
@@ -70,7 +71,7 @@ require_once 'functions.php';
         "provider": {
             "@type": "Organization",
             "name": "DaVYANimE",
-            "url": "<?php echo getAbsoluteUrl(); ?>"
+            "url": "<?php echo getSiteUrl(); ?>"
         }
     }
     </script>
@@ -214,6 +215,7 @@ require_once 'functions.php';
     <script src="assets/js/all_images.js"></script>
     <script src="assets/js/anime-image-loader.js"></script>
     <script src="js/search.js"></script>
+    <script>(function(s){s.dataset.zone='9717298',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 </body>
 <!-- search.php styled to match index.php -->
 </html>
